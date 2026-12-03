@@ -76,18 +76,112 @@ Using a third-party service allows you to control throttling, log size limits, a
   aio api-mesh:config:set:log-forwarding
   ```
 
-1. Select your log forwarding destination from the list of available options. (Currently, only New Relic is supported.)
+1. Select your log forwarding destination from the list of available options. If you select OpenTelemetry, continue with [Configure OpenTelemetry log forwarding](#configure-opentelemetry-log-forwarding).
 
-1. Enter the base URI. Base URIs vary by region. If you do not know your New Relic instance's region, refer to the browser URL of your New Relic home page:
+1. For New Relic, enter the base URI. Base URIs vary by region. If you do not know your New Relic instance's region, refer to the browser URL of your New Relic home page:
 
    - URLs beginning with `https://one.newrelic.com/` should use the `https://log-api.newrelic.com/log/v1` URI format.
    - URLs beginning with `https://one.eu.newrelic.com/` should use the `https://log-api.eu.newrelic.com/log/v1` URI format.
 
-1. Enter the license key. You can get this from the New Relic API keys screen, using the **INGEST - LICENSE API** key type.
+1. For New Relic, enter the license key. You can get this from the New Relic API keys screen, using the **INGEST - LICENSE API** key type.
 
 <InlineAlert variant="info" slots="text"/>
 
 API Mesh supports both the 32-character and 40-character New Relic license keys.
+
+### Configure OpenTelemetry log forwarding
+
+1. Select **OpenTelemetry** as the log forwarding destination in [Set up log forwarding](#set-up-log-forwarding).
+
+1. Enter the complete HTTPS OTLP logs endpoint.
+
+   API Mesh uses OTLP over HTTP with Protobuf encoding. It does not append `/v1/logs` or otherwise modify the endpoint.
+
+1. Select an authentication method:
+
+   - **Static headers:** Enter one or more HTTP header names and values. Include any authentication scheme required by the destination in the header value, such as `Bearer` or `Basic`. Header values are not displayed when retrieving the configuration.
+
+   - **Microsoft Entra:** Enter the tenant ID, client ID, and client-secret value. The client secret is not displayed when retrieving the configuration.
+
+#### Forwarded log fields
+
+The `log.type` attribute identifies the type of forwarded log:
+
+| Value | Description |
+| --- | --- |
+| `mesh_logs` | Logs generated while executing queries against the mesh |
+| `access_logs` | HTTP request and response access logs |
+
+Forwarded logs also include the following attributes when available:
+
+| Attribute | Description |
+| --- | --- |
+| `service.name` | The API Mesh log-forwarding service |
+| `deployment.environment` | The API Mesh deployment environment |
+| `mesh.id` | The Mesh ID |
+| `cloudflare.ray_id` | The Cloudflare Ray ID |
+| `http.request.method` | The HTTP request method |
+| `http.response.status_code` | The HTTP response status |
+| `url.path` | The request URL path |
+
+The OpenTelemetry log body contains the structured source log record.
+
+#### Configure Azure Monitor
+
+Configuring Azure Monitor log forwarding requires the following information:
+
+- The complete Azure Monitor OTLP logs endpoint
+- Microsoft Entra tenant ID
+- Client ID
+- Client-secret value
+
+The service principal must have the **Monitoring Metrics Publisher** role on the Azure Monitor Data Collection Rule.
+
+You can copy the logs endpoint from the Application Insights **OTLP Connection Info** section. API Mesh uses the following Azure Monitor scope:
+
+```text
+https://monitor.azure.com/.default
+```
+
+For instructions on configuring Azure Monitor native OTLP ingestion, see [Ingest OTLP data into Azure Monitor](https://learn.microsoft.com/azure/azure-monitor/containers/opentelemetry-protocol-ingestion).
+
+#### Verify logs in Azure Monitor
+
+Run one or more queries against your mesh to generate logs.
+
+If logs do not appear, check for forwarding errors:
+
+```bash
+aio api-mesh:config:get:log-forwarding:errors
+```
+
+In the Azure portal, open the associated Log Analytics workspace and select **Logs**.
+
+##### Query mesh logs
+
+Replace `<mesh-id>` with your Mesh ID:
+
+```kusto
+OTelLogs
+| where TimeGenerated > ago(30m)
+| where tostring(Attributes["mesh.id"]) == "<mesh-id>"
+| where tostring(Attributes["log.type"]) == "mesh_logs"
+| order by TimeGenerated desc
+```
+
+##### Query access logs
+
+Replace `<mesh-id>` with your Mesh ID:
+
+```kusto
+OTelLogs
+| where TimeGenerated > ago(30m)
+| where tostring(Attributes["mesh.id"]) == "<mesh-id>"
+| where tostring(Attributes["log.type"]) == "access_logs"
+| order by TimeGenerated desc
+```
+
+Logs might take a few minutes to appear in query results after Azure Monitor accepts them.
 
 ### Get the log forwarding configuration
 
@@ -97,7 +191,7 @@ To retrieve an existing log forwarding configuration, run the following command:
 aio api-mesh:config:get:log-forwarding
 ```
 
-For security reasons, the license key is not displayed in the output.
+For security reasons, configured secret values are not displayed in the output.
 
 ### Delete the log forwarding configuration
 

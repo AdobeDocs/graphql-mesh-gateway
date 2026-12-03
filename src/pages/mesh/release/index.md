@@ -34,6 +34,16 @@ aio plugins:uninstall @adobe/aio-cli-plugin-api-mesh
 aio plugins install @adobe/aio-cli-plugin-api-mesh
 ```
 
+## December 08, 2026
+
+This release contains the following changes to API Mesh:
+
+### Enhancements
+
+- Added [OpenTelemetry log forwarding](../advanced/logging.md#configure-opentelemetry-log-forwarding). API Mesh can now forward logs to any OTLP logs endpoint using either static headers or Microsoft Entra authentication. You can also [forward logs to Azure Monitor](../advanced/logging.md#configure-azure-monitor).
+
+- Added [Durable Object sharding](../best-practices/durable-object-sharding.md). Use the optional `edgeConfig.sharding.doCount` property to control how many Durable Objects can receive requests that cold Workers forward.
+
 ## September 29, 2026
 
 This release contains the following changes to API Mesh:
