@@ -36,6 +36,8 @@ If you are not using the `keep-alive` header, you can prime your mesh by repeati
 }
 ```
 
+If testing indicates a performance or Durable Object capacity issue, you can compare different [Durable Object sharding](durable-object-sharding.md) configurations. Use the same workload for each configuration, and distinguish cold-start results from primed-mesh results.
+
 ## Schedule performance testing
 
 <Fragment src="/_includes/performance-schedule.md" />

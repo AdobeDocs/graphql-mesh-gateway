@@ -57,6 +57,7 @@
     - [Best practices](/mesh/best-practices/index.md)
         - [Batching](/mesh/advanced/extend/batching.md)
         - [Performance testing](/mesh/best-practices/performance.md)
+        - [Durable Object sharding](/mesh/best-practices/durable-object-sharding.md)
         - [CI/CD implementation](/mesh/best-practices/cicd.md)
         - [Custom resolvers](/mesh/advanced/extend/index.md)
         - [Local development](/mesh/advanced/developer-tools.md)
