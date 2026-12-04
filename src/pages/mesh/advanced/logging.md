@@ -128,6 +128,8 @@ The OpenTelemetry log body contains the structured source log record.
 
 #### Configure Azure Monitor
 
+Azure Monitor native OpenTelemetry Protocol ingestion must be configured. Adobe recommends using Application Insights resource with OpenTelemetry Protocol support enabled.
+
 Configuring Azure Monitor log forwarding requires the following information:
 
 - The complete Azure Monitor OTLP logs endpoint

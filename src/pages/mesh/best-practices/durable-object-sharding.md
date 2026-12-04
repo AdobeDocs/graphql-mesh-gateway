@@ -48,6 +48,10 @@ Set the optional `edgeConfig.sharding.doCount` property in `meshConfig`:
 
 `edgeConfig`, `sharding`, and `doCount` are optional. Values must be integers from `0` through `8`.
 
+## Update your mesh
+
+Add the `meshConfig.edgeConfig.sharding.doCount` property to your existing mesh configuration file, then [update your mesh](../basic/create-mesh.md#update-an-existing-mesh).
+
 ## How sharding works
 
 | Value | Behavior while the Worker is cold |
