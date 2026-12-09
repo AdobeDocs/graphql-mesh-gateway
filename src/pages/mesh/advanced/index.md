@@ -781,7 +781,7 @@ Successfully purged cache for mesh <meshId> .
 
 ## aio api-mesh:config
 
-The `config` command allows you to manage the configuration for your mesh. Currently, it is only used for [log forwarding](logging.md#log-forwarding).
+The `config` command allows you to manage the configuration for your mesh. Currently, it is only used for [log forwarding](logging.md#log-forwarding) to New Relic or an [OpenTelemetry](logging.md#configure-opentelemetry-log-forwarding) destination.
 
 You can use the `log-forwarding errors` subcommand to get a list of [log forwarding errors](logging.md#get-log-forwarding-errors).
 
