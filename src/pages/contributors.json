@@ -1,7 +1,7 @@
 {
-  "total": 52,
+  "total": 53,
   "offset": 0,
-  "limit": 52,
+  "limit": 53,
   "data": [
     {
       "page": "/",
@@ -51,7 +51,7 @@
         "https://avatars.githubusercontent.com/u/12731225?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4"
       ],
-      "lastUpdated": "6/17/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/mesh/",
@@ -69,7 +69,7 @@
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/98363870?v=4"
       ],
-      "lastUpdated": "4/14/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/mesh/advanced/caching/",
@@ -185,7 +185,7 @@
         "https://avatars.githubusercontent.com/u/98363870?v=4",
         "https://avatars.githubusercontent.com/u/1667889?v=4"
       ],
-      "lastUpdated": "4/14/2026"
+      "lastUpdated": "12/4/2026"
     },
     {
       "page": "/mesh/advanced/query-config",
@@ -370,7 +370,7 @@
         "https://avatars.githubusercontent.com/u/98363870?v=4",
         "https://avatars.githubusercontent.com/u/12731225?v=4"
       ],
-      "lastUpdated": "4/10/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/mesh/best-practices/cicd",
@@ -390,13 +390,18 @@
       "lastUpdated": "12/17/2025"
     },
     {
+      "page": "/mesh/best-practices/durable-object-sharding",
+      "avatars": [],
+      "lastUpdated": "12/7/2026"
+    },
+    {
       "page": "/mesh/best-practices/performance",
       "avatars": [
         "https://avatars.githubusercontent.com/u/12731225?v=4",
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/98363870?v=4"
       ],
-      "lastUpdated": "11/6/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/mesh/release/",
@@ -406,7 +411,7 @@
         "https://avatars.githubusercontent.com/u/14320591?v=4",
         "https://avatars.githubusercontent.com/u/98363870?v=4"
       ],
-      "lastUpdated": "11/6/2026"
+      "lastUpdated": "12/3/2026"
     },
     {
       "page": "/mesh/release/update",
