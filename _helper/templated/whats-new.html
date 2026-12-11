@@ -17,7 +17,7 @@
 |---|---|---|
 {%- endunless %}
 {%- assign has_recent_entries = true %}
-| {{ entry.description }} | {{ entry.type | replace: "-", " " | capitalize }} | [{{ entry.date | date: '%B %-e, %Y'}}]({{ entry.link }}) |
+| {{ entry.description | replace: '<br/>', '\<br/\>' }} | {{ entry.type | replace: "-", " " | capitalize }} | [{{ entry.date | date: '%B %-e, %Y'}}]({{ entry.link }}) |
 {%- endif %}
 {%- endfor %}
 
