@@ -2,8 +2,22 @@
 title: What's new
 description: This section contains the changes made in the last 60 days. Minor updates,
   such as copy editing, are excluded from this list.
-updated: Fri Dec 4 15:40:37 2026
+updated: Fri Dec 11 15:39:41 2026
 entries:
+- description: "- Updated [Logging](https://developer.adobe.com/graphql-mesh-gateway/mesh/advanced/logging#configure-opentelemetry-log-forwarding)
+    with instructions for forwarding API Mesh logs to OpenTelemetry.<br/>- Added [Durable
+    Object sharding](https://developer.adobe.com/graphql-mesh-gateway/mesh/best-practices/durable-object-sharding)
+    that explains how to configure your mesh across multiple workers."
+  versions: ''
+  type: major-update, new-topic, release-notes
+  date: '2026-12-09'
+  link: https://github.com/AdobeDocs/graphql-mesh-gateway/pull/399
+  merge_commit: 720010b8a7240804d0ce0bb1336bd9100ad52cbf
+  contributor: jhadobe
+  labels:
+  - major-update
+  - new-topic
+  - release-notes
 - description: Updated the API Mesh [release notes](https://developer.adobe.com/graphql-mesh-gateway/mesh/release/).
   versions: ''
   type: release-notes
