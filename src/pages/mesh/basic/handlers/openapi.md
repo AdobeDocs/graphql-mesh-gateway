@@ -159,6 +159,10 @@ API Mesh supports loading sources from a CDN or schema registry by using the `so
 }
 ```
 
+## Null values in enums
+
+<Fragment src="/_includes/null-enum-limitation.md"/>
+
 ## Config API reference
 
 -  `source` (type: `Any`, required) - Reference to your API source, such as a local file, a remote file, or a URL endpoint

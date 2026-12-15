@@ -333,6 +333,10 @@ Here we add the `page` argument to the query parameters:
 }
 ```
 
+## Null values in enums
+
+<Fragment src="/_includes/null-enum-limitation.md"/>
+
 ## Config API reference
 
 -  `operationHeaders` (type: `JSON`) - JSON object for adding headers to API calls for runtime operation execution
